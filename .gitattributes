@@ -1,0 +1,6 @@
+# Keep these files byte-exact on every platform: no line-ending conversion.
+*.png binary
+*.woff2 binary
+/index.html -text
+/credits.html -text
+/fonts/LICENSE.txt -text

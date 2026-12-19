@@ -1,32 +1,403 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دفتر الوسيط</title>
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="سجل عملاء الوسيط العقاري على جوالك. الصق رسالة العميل من واتساب، فيحفظ التطبيق طلبه ويذكّرك بمتابعته. لا حساب ولا خادم، ولا نطّلع على بياناتك.">
+<meta property="og:title" content="دفتر الوسيط">
+<meta property="og:description" content="عميلك لا يضيع في واتساب. الصق رسالته، فيحفظ التطبيق طلبه ويذكّرك بمتابعته.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tornidomaroc-web.github.io/daftar-alwaseet-site/icon.png">
+<meta name="theme-color" content="#150F33">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:"Readex Pro";src:url(fonts/ReadexPro-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Readex Pro";src:url(fonts/ReadexPro-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Readex Pro";src:url(fonts/ReadexPro-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/IBMPlexSansArabic-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/IBMPlexSansArabic-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/IBMPlexSansArabic-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+/* الفكرة: صفحة من دفتر مسطّر. سطور أفقية خافتة وهامش أحمر على اليمين، وجوال واحد يمثّل القصة كلها. */
+:root{
+  --night:#150F33; --night2:#231A52; --brand:#6E56CF; --soft:#A794F5; --brandink:#4E38B0;
+  --paper:#FBFAFF; --tint:#EFEAFD; --ink:#19162A; --muted:#625C7C; --margin:#FF5D73;
+  --ok:#1A6E47; --okT:#DDF3E7; --wa:#0B141A; --waBub:#1F2C34;
+  --display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --body:"IBM Plex Sans Arabic","Readex Pro",system-ui,sans-serif;
+  --rule:44px; color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25;text-wrap:balance}
+h2{font-size:clamp(30px,5.2vw,52px)}
+:focus-visible{outline:3px solid var(--soft);outline-offset:4px;border-radius:8px}
+.stores{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.stores a{display:block;border-radius:12px;transition:transform .25s cubic-bezier(.2,.9,.3,1.4),filter .25s}
+.stores a:hover{transform:translateY(-4px) scale(1.03);filter:drop-shadow(0 14px 22px rgba(110,86,207,.45))}
+.stores img{height:54px;width:auto}
+.rv{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.pre{opacity:0;transform:translateY(34px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<main>
-<h1>دفتر الوسيط</h1>
-<p>سجل عملاء الوسيط العقاري على جوالك. الصق رسالة العميل من واتساب، فيحفظ التطبيق طلبه ويذكّرك بمتابعته. لا حساب ولا خادم، ولا نطّلع على بياناتك.</p>
-<ul class="links">
-<li><a href="privacy.html">سياسة الخصوصية</a></li>
-<li><a href="support.html">الدعم والتواصل</a></li>
-<li><a href="terms.html">شروط الاستخدام</a></li>
-</ul>
 
-<h2 id="credits">مصادر البيانات</h2>
-<p>يقرأ التطبيق أسماء الأحياء من قوائم محفوظة داخله، بُنيت من مصدرين مفتوحين:</p>
-<ul>
-<li>© OpenStreetMap contributors. بيانات OpenStreetMap متاحة بترخيص قاعدة البيانات المفتوحة <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. <a href="https://www.openstreetmap.org/copyright">openstreetmap.org/copyright</a></li>
-<li>GeoNames. بيانات GeoNames متاحة بترخيص <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://www.geonames.org">geonames.org</a></li>
-</ul>
-<p>قوائم الأحياء نفسها قواعد بيانات مشتقة من OpenStreetMap ومتاحة بترخيص ODbL 1.0، ويمكن أخذ نسخة منها من شاشة «مصادر البيانات» في التطبيق.</p>
-<p>ومن الإصدار 1.6.0 على Android وiPhone، يقرأ أرقام الجوال في بقية الدول العربية من جدول محفوظ داخله:</p>
-<ul>
-<li>libphonenumber من Google. البيانات متاحة بترخيص Apache 2.0. <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a></li>
-</ul>
-</main>
+<!-- ===== الرأس والبطل ===== -->
+<style>
+.hero{position:relative;color:#fff;background:
+  radial-gradient(900px 700px at 78% 18%,#3B2C85 0%,transparent 60%),
+  radial-gradient(700px 600px at 10% 90%,#2B1F68 0%,transparent 65%),var(--night);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(167,148,245,.11) 1px,transparent 1px);background-size:100% var(--rule);mask-image:linear-gradient(#000 60%,transparent)}
+.hero::after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:max(20px,calc(50% - 560px));width:2px;background:var(--margin);opacity:.55}
+.nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;font-size:20px;text-decoration:none;padding-inline-start:22px}
+.brand img{width:42px;height:42px;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.nav .go{font-family:var(--display);font-weight:600;font-size:15px;text-decoration:none;padding:9px 20px;border-radius:99px;border:1.5px solid rgba(255,255,255,.35);transition:background .2s,color .2s}
+.nav .go:hover{background:#fff;color:var(--night)}
+.heroGrid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:30px 0 80px}
+.heroTxt{padding-inline-start:22px}
+.hero h1{font-size:clamp(42px,7.4vw,86px);line-height:1.16;letter-spacing:-.01em}
+.hero h1 .l{display:block;overflow:hidden;padding-block:.06em}
+.hero h1 .l>span{display:inline-block;animation:lineUp .9s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .l:nth-child(2)>span{animation-delay:.14s}
+.hero h1 em{font-style:normal;color:var(--soft);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;inset-inline:-4px;bottom:-.16em;height:.1em;border-radius:9px;background:var(--margin);transform-origin:right;animation:strike .6s .95s cubic-bezier(.6,0,.2,1) both}
+.lead{margin-top:22px;font-size:clamp(18px,2.2vw,22px);color:#D9D2F7;max-width:30em;animation:fadeUp .8s .35s both}
+.hero .stores{margin-top:30px;animation:fadeUp .8s .5s both}
+.fine{margin-top:16px;font-size:15px;color:#B3A9DD;animation:fadeUp .8s .62s both}
+@keyframes lineUp{from{transform:translateY(110%)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}}
+@keyframes strike{from{transform:scaleX(0)}}
+
+/* الجوال */
+.demo{position:relative;justify-self:center;font-size:clamp(8px,2.45vw,11.8px);width:30em;height:55em;margin-block:3em 1em}
+.glow{position:absolute;inset:-8em;border-radius:50%;background:radial-gradient(closest-side,rgba(139,116,232,.55),transparent);animation:breath 6s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.12);opacity:.75}}
+.phone{position:absolute;inset:0;border-radius:4.6em;background:linear-gradient(145deg,#3A3160,#0F0C1C);box-shadow:0 5em 9em rgba(0,0,0,.55),inset 0 0 0 .2em #5A4F8A;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-1.2em) rotate(-.6deg)}}
+.screen{position:absolute;inset:1em;border-radius:3.7em;overflow:hidden;background:#F5F3FC;color:var(--ink)}
+.island{position:absolute;top:1.9em;left:50%;width:8.4em;height:2.4em;margin-left:-4.2em;border-radius:2em;background:#0B0915;z-index:9}
+.scr{position:absolute;inset:0;padding:6.4em 2em 2em}
+.scr .t{font-family:var(--display);font-weight:700;font-size:2.1em;line-height:1.3}
+.scr .s{font-size:1.3em;color:var(--muted)}
+.inp{position:relative;margin-top:1.6em;border-radius:2em;background:#fff;height:16em;padding:1.5em;box-shadow:0 .7em 1.7em rgba(58,44,120,.12)}
+.inp span{position:absolute;inset:1.1em 1.15em;font-size:1.36em;line-height:1.65}
+.inp .ph{color:#9A94B5}
+.pbtn{margin-top:1.4em;height:4.8em;border-radius:2.4em;background:var(--brand);color:#fff;font-family:var(--display);font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 .8em 1.5em rgba(110,86,207,.35)}
+.pbtn b{font-size:1.6em;font-weight:600}
+.rc{margin-top:1.3em;border-radius:2.2em;background:#fff;padding:.6em 1.6em;box-shadow:0 .7em 1.7em rgba(58,44,120,.12)}
+.rw{padding:.95em 0;border-top:.1em solid var(--tint)}
+.rw:first-child{border-top:0}
+.rw small{display:block;font-size:1.12em;color:var(--muted);line-height:1.4}
+.rw b{font-family:var(--display);font-weight:700;font-size:1.66em;line-height:1.5}
+.rem{margin-top:1.2em;border-radius:2em;background:var(--okT);color:var(--ok);padding:1em 1.4em;display:flex;align-items:center;gap:.9em;font-weight:600}
+.rem svg{width:2.2em;height:2.2em;flex:none}
+.rem span{font-size:1.32em;line-height:1.5}
+.notif{position:absolute;top:5.4em;inset-inline:1em;z-index:8;border-radius:2em;background:rgba(255,255,255,.96);padding:1.1em 1.3em;display:flex;gap:1em;align-items:center;box-shadow:0 1.4em 3em rgba(28,21,64,.32)}
+.notif img{width:3.8em;height:3.8em;border-radius:1em;flex:none}
+.notif small{display:block;font-size:1.1em;color:var(--muted);line-height:1.3}
+.notif b{font-family:var(--display);font-weight:700;font-size:1.5em;line-height:1.5}
+.wab{position:absolute;z-index:12;top:-2.6em;inset-inline-start:-6.5em;width:24em;border-radius:1.8em 1.8em .4em 1.8em;background:var(--waBub);color:#E9EDEF;padding:1.1em 1.3em;box-shadow:0 1.6em 3em rgba(0,0,0,.45)}
+.wab i{display:block;font-style:normal;font-size:1.05em;color:#25D366;font-weight:600}
+.wab p{font-size:1.32em;line-height:1.6}
+.chip{position:absolute;z-index:11;display:flex;align-items:center;gap:.8em;padding:.8em 1.3em .8em 1em;border-radius:1.8em;background:#fff;color:var(--ink);box-shadow:0 1.4em 3em rgba(0,0,0,.4)}
+.chip u{width:3.4em;height:3.4em;border-radius:1.1em;background:linear-gradient(160deg,#8B74E8,#6E56CF);display:grid;place-items:center;text-decoration:none}
+.chip svg{width:1.9em;height:1.9em;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chip small{display:block;font-size:1.05em;color:var(--muted);line-height:1.3}
+.chip b{font-family:var(--display);font-weight:700;font-size:1.5em;line-height:1.35}
+.c1{top:17.5em;inset-inline-end:-7.5em}.c2{top:26.5em;inset-inline-end:-10em}.c3{top:35.5em;inset-inline-end:-6.5em}
+.wipe{position:absolute;inset:0;background:#F5F3FC;z-index:7;opacity:0}
+
+/* خط الزمن: 14 ثانية. الحالة الساكنة هي المشهد الأخير. */
+.demo [data-a]{animation-duration:14s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.wab{opacity:0;animation-name:aWab}
+@keyframes aWab{0%{opacity:0;transform:translateY(1.5em) scale(.85)}5%,15%{opacity:1;transform:none}21%,100%{opacity:0;transform:translate(-7em,17em) scale(.55)}}
+.scrA{opacity:0;animation-name:aA}
+@keyframes aA{0%,28%{opacity:1}31%,100%{opacity:0}}
+.ph{opacity:0;animation-name:aPh}
+@keyframes aPh{0%,19%{opacity:1}20%,100%{opacity:0}}
+.msg{animation-name:aMsg}
+@keyframes aMsg{0%,19%{opacity:0;transform:scale(.96)}22%,100%{opacity:1;transform:none}}
+.pbtn{animation-name:aBtn}
+@keyframes aBtn{0%,23%{transform:none;filter:none}25.5%{transform:scale(.93);filter:brightness(1.25)}28%,100%{transform:none}}
+.scrB{animation-name:aB}
+@keyframes aB{0%,28%{opacity:0;transform:translateY(1.2em)}32%,100%{opacity:1;transform:none}}
+.r1{animation-name:aR1}.r2{animation-name:aR2}.r3{animation-name:aR3}.rem{animation-name:aR4}
+@keyframes aR1{0%,33%{opacity:0;transform:translateX(-2em)}37%,100%{opacity:1;transform:none}}
+@keyframes aR2{0%,37%{opacity:0;transform:translateX(-2em)}41%,100%{opacity:1;transform:none}}
+@keyframes aR3{0%,41%{opacity:0;transform:translateX(-2em)}45%,100%{opacity:1;transform:none}}
+@keyframes aR4{0%,47%{opacity:0;transform:scale(.9)}51%,100%{opacity:1;transform:none}}
+.c1{animation-name:aC1}.c2{animation-name:aC2}.c3{animation-name:aC3}
+@keyframes aC1{0%,35%{opacity:0;transform:scale(.4)}38%{opacity:1;transform:scale(1.08)}40%,95%{opacity:1;transform:none}98%,100%{opacity:0;transform:scale(.8)}}
+@keyframes aC2{0%,39%{opacity:0;transform:scale(.4)}42%{opacity:1;transform:scale(1.08)}44%,95%{opacity:1;transform:none}98%,100%{opacity:0;transform:scale(.8)}}
+@keyframes aC3{0%,43%{opacity:0;transform:scale(.4)}46%{opacity:1;transform:scale(1.08)}48%,95%{opacity:1;transform:none}98%,100%{opacity:0;transform:scale(.8)}}
+.notif{animation-name:aN}
+@keyframes aN{0%,62%{opacity:0;transform:translateY(-9em)}67%{opacity:1;transform:translateY(.6em)}69%,94%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(-9em)}}
+.wipe{animation-name:aW}
+@keyframes aW{0%{opacity:1}3%,96%{opacity:0}99%,100%{opacity:1}}
+
+@media (max-width:860px){
+  .heroGrid{grid-template-columns:1fr;padding-bottom:56px;gap:10px}
+  .demo{margin-top:5em}
+  .wab{inset-inline-start:-1.5em;top:-4em}
+  .c1{inset-inline-end:-2.4em}.c2{inset-inline-end:-3.2em}.c3{inset-inline-end:-2em}
+  .stores img{height:50px}
+}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#top"><img src="icon.png" alt="" width="42" height="42">دفتر الوسيط</a>
+      <a class="go" href="#download">حمّل التطبيق</a>
+    </nav>
+    <div class="heroGrid">
+      <div class="heroTxt">
+        <h1><span class="l"><span>عميلك <em>لا يضيع</em></span></span><span class="l"><span>في واتساب.</span></span></h1>
+        <p class="lead">الصق رسالته في دفتر الوسيط، فيحفظ طلبه ويذكّرك بمتابعته في وقتها.</p>
+        <div class="stores">
+          <a href="https://apps.apple.com/app/id6822930243"><img src="badge_apple.png" alt="حمّل من App Store" width="162" height="54"></a>
+          <a href="https://play.google.com/store/apps/details?id=com.daftaralwaseet.app"><img src="badge_google.png" alt="حمّل من Google Play" width="181" height="54"></a>
+        </div>
+        <p class="fine">التحميل مجاني. بلا حساب ولا تسجيل.</p>
+      </div>
+
+      <div class="demo" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="scr scrB" data-a>
+              <div class="t">تم الحفظ في سجلك</div>
+              <div class="s">خالد · <span class="ltr">0599 990 021</span></div>
+              <div class="rc">
+                <div class="rw r1" data-a><small>النوع</small><b>للإيجار · شقة</b></div>
+                <div class="rw r2" data-a><small>الغرف</small><b><span class="ltr">3</span> غرف</b></div>
+                <div class="rw r3" data-a><small>الميزانية</small><b><span class="ltr">60,000</span> ريال</b></div>
+              </div>
+              <div class="rem" data-a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>المتابعة القادمة: بعد 3 أيام</span></div>
+            </div>
+            <div class="wipe" data-a></div>
+            <div class="scr scrA" data-a style="background:#F5F3FC">
+              <div class="t">مساء الخير</div>
+              <div class="inp"><span class="ph" data-a>الصق رسالة العميل من واتساب أو اكتبها</span><span class="msg" data-a>السلام عليكم، أبحث عن شقة للإيجار 3 غرف، الميزانية 60 ألف</span></div>
+              <div class="pbtn" data-a><b>اقرأ الرسالة</b></div>
+            </div>
+            <div class="notif" data-a><img src="icon.png" alt=""><div><small>دفتر الوسيط · الآن</small><b>حان وقت متابعة خالد</b></div></div>
+          </div>
+          <div class="island"></div>
+        </div>
+        <div class="wab" data-a><i>خالد</i><p>السلام عليكم، أبحث عن شقة للإيجار 3 غرف، الميزانية 60 ألف</p></div>
+        <div class="chip c1" data-a><u><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/></svg></u><div><small>النوع</small><b>شقة</b></div></div>
+        <div class="chip c2" data-a><u><svg viewBox="0 0 24 24"><path d="M3 20v-8h18v8M3 16h18M7 12V8h10v4"/></svg></u><div><small>الغرف</small><b class="ltr">3</b></div></div>
+        <div class="chip c3" data-a><u><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5h4.5a1.8 1.8 0 0 1 0 3.6H10a1.8 1.8 0 0 0 0 3.6h5"/></svg></u><div><small>الميزانية</small><b><span class="ltr">60,000</span></b></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== المشكلة ===== -->
+<style>
+.prob{padding:clamp(70px,10vw,130px) 0;background:var(--paper)}
+.probGrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.prob h2 mark{background:none;color:var(--brand)}
+.prob p{margin-top:18px;color:var(--muted);font-size:20px;max-width:26em}
+.chat{position:relative;justify-self:center;width:min(380px,100%);border-radius:28px;background:var(--wa);padding:16px 0 0;box-shadow:0 40px 80px rgba(21,15,51,.28);overflow:hidden}
+.chat .hd{color:#E9EDEF;font-family:var(--display);font-weight:700;font-size:22px;padding:4px 20px 12px}
+.win{height:288px;overflow:hidden;mask-image:linear-gradient(#000 62%,transparent 98%)}
+.track{animation:roll 9s cubic-bezier(.7,0,.2,1) infinite}
+@keyframes roll{0%,12%{transform:translateY(-288px)}22%,34%{transform:translateY(-216px)}44%,56%{transform:translateY(-144px)}66%,78%{transform:translateY(-72px)}88%,97%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+.cr{height:72px;display:flex;align-items:center;gap:12px;padding:0 18px;color:#E9EDEF}
+.cr i{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--display);font-weight:700;background:#2A3942;color:#AEBAC1}
+.cr div{min-width:0;flex:1}
+.cr b{display:block;font-weight:600;font-size:16px;line-height:1.4}
+.cr span{display:block;font-size:14px;color:#8696A0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.cr em{font-style:normal;flex:none;min-width:22px;height:22px;border-radius:11px;background:#25D366;color:#0B141A;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 6px}
+.cr.me{background:rgba(110,86,207,.28);box-shadow:inset -4px 0 0 var(--soft)}
+.cr.me i{background:var(--brand);color:#fff}
+.cr.me span{color:#CFC4FF}
+@media (max-width:860px){.probGrid{grid-template-columns:1fr}}
+</style>
+<section class="prob">
+  <div class="wrap probGrid">
+    <div class="rv">
+      <h2>قال لك: «أكلمك بعدين».<br><mark>ثم نزلت رسالته تحت مئة رسالة.</mark></h2>
+      <p>الصفقة لا تضيع لأنك وسيط ضعيف. تضيع لأن واتساب لا يذكّرك بأحد.</p>
+    </div>
+    <div class="chat rv" aria-hidden="true">
+      <div class="hd">المحادثات</div>
+      <div class="win"><div class="track">
+        <div class="cr"><i>ع</i><div><b>عروض اليوم</b><span>للبيع أرض تجارية على شارعين</span></div><em>47</em></div>
+        <div class="cr"><i>م</i><div><b>مكتب النخبة</b><span>صورة</span></div><em>3</em></div>
+        <div class="cr"><i>ش</i><div><b>مجموعة عقارات الشمال</b><span>مطلوب فيلا دورين</span></div><em>112</em></div>
+        <div class="cr"><i>س</i><div><b>أبو سعد</b><span>أرسلت لك الموقع</span></div><em>1</em></div>
+        <div class="cr me"><i>خ</i><div><b>خالد</b><span>تمام، أكلمك بعدين إن شاء الله</span></div></div>
+        <div class="cr"><i>ف</i><div><b>فهد</b><span>شكرا لك</span></div></div>
+        <div class="cr"><i>ن</i><div><b>مجموعة الوسطاء</b><span>صباح الخير جميعا</span></div></div>
+        <div class="cr"><i>ر</i><div><b>راشد</b><span>تم</span></div></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== الخطوات ===== -->
+<style>
+.steps{padding:clamp(60px,9vw,120px) 0;background:var(--tint);position:relative}
+.steps::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(110,86,207,.12) 1px,transparent 1px);background-size:100% var(--rule)}
+.steps .wrap{position:relative}
+.steps h2{max-width:14em}
+.sg{margin-top:clamp(34px,5vw,60px);display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.st{position:relative;background:#fff;border-radius:30px;padding:30px 28px 32px;box-shadow:0 24px 50px rgba(58,44,120,.12);transition:transform .35s cubic-bezier(.2,.9,.3,1.3),box-shadow .35s}
+.st:hover{transform:translateY(-8px);box-shadow:0 34px 70px rgba(58,44,120,.2)}
+.st .n{position:absolute;top:18px;left:26px;font-family:var(--display);font-weight:700;font-size:74px;line-height:1;color:var(--tint)}
+.ic{width:76px;height:76px;border-radius:24px;background:linear-gradient(160deg,#8B74E8,#6E56CF);display:grid;place-items:center;box-shadow:0 16px 30px rgba(110,86,207,.4)}
+.ic svg{width:40px;height:40px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st h3{margin-top:22px;font-size:26px}
+.st p{margin-top:8px;color:var(--muted)}
+.i1 .pg{animation:drop 2.6s ease-in-out infinite}
+@keyframes drop{0%,20%{transform:translateY(-7px);opacity:0}45%,85%{transform:none;opacity:1}100%{opacity:0}}
+.i2 .ck{stroke-dasharray:14;animation:draw 2.6s ease-in-out infinite}
+@keyframes draw{0%,25%{stroke-dashoffset:14}55%,100%{stroke-dashoffset:0}}
+.i3 svg{transform-origin:50% 12%;animation:ring 2.6s ease-in-out infinite}
+@keyframes ring{0%,50%,100%{transform:rotate(0)}58%{transform:rotate(16deg)}66%{transform:rotate(-13deg)}74%{transform:rotate(9deg)}82%{transform:rotate(-5deg)}}
+@media (max-width:860px){.sg{grid-template-columns:1fr}}
+</style>
+<section class="steps">
+  <div class="wrap">
+    <h2 class="rv">ثلاث خطوات، وأقل من دقيقة.</h2>
+    <div class="sg">
+      <div class="st rv"><span class="n ltr">1</span><div class="ic i1"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><g class="pg"><path d="M9 10h6M9 14h6M9 18h3"/></g></svg></div><h3>الصق الرسالة</h3><p>انسخ رسالة العميل من واتساب كما هي، والصقها في التطبيق.</p></div>
+      <div class="st rv"><span class="n ltr">2</span><div class="ic i2"><svg viewBox="0 0 24 24"><path d="M5 4h14v16l-7-3-7 3z"/><path class="ck" d="M9 10l2.3 2.3L15 8.5"/></svg></div><h3>يحفظ التطبيق طلبه</h3><p>يقرأ الرسالة ويرتّبها أمامك، فتراجعها وتحفظها بضغطة.</p></div>
+      <div class="st rv"><span class="n ltr">3</span><div class="ic i3"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><h3>يذكّرك بالمتابعة</h3><p>يصلك إشعار في الموعد: «حان وقت متابعة خالد». فلا تنسى أحدا.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== الخصوصية ===== -->
+<style>
+.priv{position:relative;padding:clamp(70px,10vw,130px) 0;background:var(--night);color:#fff;overflow:hidden;text-align:center}
+.priv::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 420px at 50% 42%,#3B2C85,transparent 70%)}
+.priv .wrap{position:relative}
+.orb{position:relative;width:170px;height:170px;margin:0 auto 34px}
+.orb b{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(167,148,245,.5);animation:pulse 3.6s ease-out infinite}
+.orb b:nth-child(2){animation-delay:1.2s}.orb b:nth-child(3){animation-delay:2.4s}
+@keyframes pulse{from{transform:scale(.55);opacity:1}to{transform:scale(1.7);opacity:0}}
+.orb u{position:absolute;inset:35px;border-radius:34px;background:linear-gradient(160deg,#8B74E8,#6E56CF);display:grid;place-items:center;box-shadow:0 24px 50px rgba(110,86,207,.6)}
+.orb svg{width:52px;height:52px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.priv h2{font-size:clamp(34px,6.4vw,68px)}
+.priv p{margin:18px auto 0;max-width:27em;color:#D9D2F7;font-size:20px}
+.tags{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.tags span{padding:9px 20px;border-radius:99px;border:1.5px solid rgba(167,148,245,.45);font-weight:500;font-size:16px;color:#E6E0FF}
+</style>
+<section class="priv">
+  <div class="wrap rv">
+    <div class="orb" aria-hidden="true"><b></b><b></b><b></b><u><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></u></div>
+    <h2>عملاؤك رزقك.<br>وبياناتهم تبقى في جوالك.</h2>
+    <p>لا حساب ولا خادم، ولا نطّلع على بياناتك.</p>
+    <div class="tags"><span>بلا تسجيل</span><span>بلا إعلانات</span><span>يعمل بلا إنترنت</span></div>
+  </div>
+</section>
+
+<!-- ===== برو ===== -->
+<style>
+.pro{padding:clamp(70px,10vw,130px) 0;background:var(--paper)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:15px;color:var(--brandink);background:var(--tint);padding:6px 16px;border-radius:99px;margin-bottom:16px}
+.pro h2{max-width:13em}
+.pg3{margin-top:clamp(34px,5vw,56px);display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pc{border-radius:30px;background:#fff;border:1.5px solid var(--tint);padding:24px;display:flex;flex-direction:column;gap:20px;transition:transform .35s cubic-bezier(.2,.9,.3,1.3),border-color .3s}
+.pc:hover{transform:translateY(-8px);border-color:var(--soft)}
+.vis{height:210px;border-radius:22px;background:linear-gradient(160deg,#EFEAFD,#E2D9FD);position:relative;overflow:hidden;display:grid;place-items:center}
+.pc h3{font-size:24px}
+.pc p{color:var(--muted);margin-top:6px}
+.oc{width:74%;border-radius:20px;background:#fff;padding:16px 18px;box-shadow:0 20px 40px rgba(58,44,120,.22);animation:tilt 6s ease-in-out infinite;position:relative;overflow:hidden}
+@keyframes tilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(2deg) translateY(-6px)}}
+.oc::after{content:"";position:absolute;top:-40%;bottom:-40%;width:50px;left:-80px;rotate:20deg;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-80px}80%,100%{left:120%}}
+.oc small{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--brand);padding:1px 12px;border-radius:99px}
+.oc b{display:block;font-family:var(--display);font-weight:700;font-size:22px;line-height:1.5}
+.oc .f{display:block;font-size:14px;color:var(--muted);line-height:1.5}
+.oc strong{display:block;font-family:var(--display);font-weight:700;font-size:24px;color:var(--brandink);margin-top:2px}
+.tl{width:84%;display:flex;justify-content:space-between;position:relative}
+.tl::before,.tl::after{content:"";position:absolute;top:13px;inset-inline:14px;height:4px;border-radius:4px;background:#fff}
+.tl::after{background:var(--brand);transform-origin:right;animation:grow 6s ease-in-out infinite}
+@keyframes grow{0%,8%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
+.tl div{position:relative;z-index:1;text-align:center;font-size:13px;font-weight:600;color:var(--brandink);line-height:1.5}
+.tl i{display:block;width:30px;height:30px;margin:0 auto 8px;border-radius:50%;background:#fff;border:4px solid var(--brand);animation:dot 6s ease-in-out infinite}
+.tl div:nth-child(2) i{animation-delay:1.2s}.tl div:nth-child(3) i{animation-delay:2.4s}.tl div:nth-child(4) i{animation-delay:3.6s}
+@keyframes dot{0%,6%{background:#fff;transform:none}12%{background:var(--brand);transform:scale(1.35)}18%,100%{background:var(--brand);transform:none}}
+.mb{width:84%;border-radius:20px;background:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px rgba(58,44,120,.22);animation:pop 6s cubic-bezier(.2,.9,.3,1.3) infinite}
+@keyframes pop{0%,10%{transform:translateY(-140px);opacity:0}20%,88%{transform:none;opacity:1}96%,100%{transform:translateY(-140px);opacity:0}}
+.mb img{width:44px;height:44px;border-radius:12px;flex:none}
+.mb small{display:block;font-size:12px;color:var(--muted);line-height:1.4}
+.mb b{display:block;font-family:var(--display);font-weight:700;font-size:17px;line-height:1.5}
+.mb .d{display:block;font-size:14px;color:var(--muted);line-height:1.5}
+.more{margin-top:26px;color:var(--muted);font-size:18px}
+.more b{color:var(--ink);font-weight:600}
+@media (max-width:860px){.pg3{grid-template-columns:1fr}}
+</style>
+<section class="pro">
+  <div class="wrap">
+    <div class="rv"><span class="eyebrow">دفتر الوسيط برو · على آيفون</span>
+    <h2>ولمن يريد أن يسبق غيره.</h2></div>
+    <div class="pg3">
+      <div class="pc rv"><div class="vis" aria-hidden="true"><div class="oc"><small>للبيع</small><b>شقة</b><div class="f"><span class="ltr">3</span> غرف · <span class="ltr">180</span> م²</div><strong><span class="ltr">950,000</span> ريال</strong></div></div><div><h3>بطاقة العرض</h3><p>حوّل أي إعلان مكركب إلى بطاقة أنيقة باسمك ورقمك، وأرسلها لعميلك.</p></div></div>
+      <div class="pc rv"><div class="vis" aria-hidden="true"><div class="tl"><div><i></i>الموعد</div><div><i></i>3 أيام</div><div><i></i>أسبوع</div><div><i></i>أسبوعان</div></div></div><div><h3>خطة المتابعة</h3><p>4 رسائل جاهزة: الأولى في موعد التذكير، ثم بعد 3 أيام وأسبوع وأسبوعين.</p></div></div>
+      <div class="pc rv"><div class="vis" aria-hidden="true"><div class="mb"><img src="icon.png" alt=""><div><small><span class="ltr">8:00</span> صباحا</small><b>صباح الخير خالد</b><span class="d">تتابع اليوم 3 عملاء.</span></div></div></div><div><h3>موجز الصباح</h3><p>إشعار واحد كل صباح يخبرك من تتابع اليوم، قبل أن يبدأ يومك.</p></div></div>
+    </div>
+    <p class="more rv">ومعها: <b>ملف العرض</b>، و<b>الصفقات والعمولة</b>، و<b>التصدير إلى Excel</b>.</p>
+  </div>
+</section>
+
+<!-- ===== الخاتمة ===== -->
+<style>
+.end{position:relative;padding:clamp(80px,11vw,140px) 0 60px;background:var(--night);color:#fff;text-align:center;overflow:hidden}
+.end::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(167,148,245,.11) 1px,transparent 1px);background-size:100% var(--rule)}
+.end::after{content:"";position:absolute;width:900px;height:900px;left:50%;top:-520px;margin-left:-450px;border-radius:50%;background:radial-gradient(closest-side,rgba(110,86,207,.7),transparent);animation:breath 6s ease-in-out infinite}
+.end .wrap{position:relative;z-index:1}
+.end img.big{width:104px;height:104px;border-radius:28px;margin:0 auto 26px;box-shadow:0 26px 60px rgba(0,0,0,.5);animation:float 7s ease-in-out infinite}
+.end h2{font-size:clamp(36px,6.8vw,74px)}
+.end p{margin-top:14px;color:#D9D2F7;font-size:20px}
+.end .stores{justify-content:center;margin-top:34px}
+.foot{margin-top:80px;padding-top:26px;border-top:1px solid rgba(167,148,245,.25);display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;font-size:15px;color:#B3A9DD}
+.foot a{text-decoration:none}.foot a:hover{color:#fff;text-decoration:underline}
+</style>
+<footer class="end" id="download">
+  <div class="wrap">
+    <div class="rv">
+      <img class="big" src="icon.png" alt="" width="104" height="104">
+      <h2>سجّل أول عميل الآن.</h2>
+      <p>دقيقة واحدة اليوم، وصفقة لا تضيع غدا.</p>
+      <div class="stores">
+        <a href="https://apps.apple.com/app/id6822930243"><img src="badge_apple.png" alt="حمّل من App Store" width="162" height="54"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.daftaralwaseet.app"><img src="badge_google.png" alt="حمّل من Google Play" width="181" height="54"></a>
+      </div>
+    </div>
+    <div class="foot">
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <a href="terms.html">شروط الاستخدام</a>
+      <a href="support.html">الدعم والتواصل</a>
+      <a href="credits.html">مصادر البيانات</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ظهور الأقسام عند التمرير. دون سكربت تبقى كلها ظاهرة.
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var els=[].slice.call(document.querySelectorAll('.rv')),vh=innerHeight;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){
+    if(el.getBoundingClientRect().top>vh*.9){
+      var sib=el.parentNode.querySelectorAll(':scope > .rv'),i=[].indexOf.call(sib,el);
+      el.style.transitionDelay=(Math.max(i,0)*0.12)+'s';el.classList.add('pre');io.observe(el);
+    }
+  });
+})();
+</script>
 </body>
 </html>

@@ -9,4 +9,4 @@ Public pages for the iPhone and Android app «دفتر الوسيط», served by
 - https://tornidomaroc-web.github.io/daftar-alwaseet-site/index.html (landing page with the App Store and Google Play buttons; its fonts are self-hosted in `fonts/`)
 - https://tornidomaroc-web.github.io/daftar-alwaseet-site/credits.html (data-source and font credits, moved from the index and linked from the landing page footer)
 
-Static HTML only: one small inline script in index.html for its scroll animation, no external scripts, no analytics, no external fonts, no build step and no Actions workflow.
+Static HTML only: two small inline scripts in index.html (its scroll animation, and a hint shown only inside TikTok on iPhone), no external scripts, no analytics, no external fonts, no build step and no Actions workflow.
